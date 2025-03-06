@@ -352,7 +352,7 @@ NAME="${USERID}-cache-aside"
 
 LOCATION="koreacentral"
 
-VNET_NAME="ictcoe-vm-vnet"  # az network vnet list -o table
+VNET_NAME="ictcoe-edu-vnet"  # az network vnet list -o table
 SUBNET_SQL="${VNET_NAME}-psql-snet" # az network vnet subnet list --vnet-name {vnet} -o table
 SUBNET_APP="${VNET_NAME}-pri-snet"
 
