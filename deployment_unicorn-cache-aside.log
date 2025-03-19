@@ -1,0 +1,30 @@
+[2025-03-08 00:26:03] Cache-aside 패턴 실습환경 구성을 시작합니다...
+[2025-03-08 00:26:03] Azure CLI 로그인 상태 확인 중...
+[2025-03-08 00:26:03] Redis 컨테이너 설정 중...
+[2025-03-08 00:26:07] SQL Database 리소스 생성 중...
+[2025-03-08 00:26:37] Private DNS 설정 중...
+[2025-03-08 00:27:46] Private DNS Zone VNET 연결 완료 또는 이미 존재함
+[2025-03-08 00:27:46] App Service 리소스 생성 중...
+[2025-03-08 00:28:03] Web App 환경 설정 중...
+[2025-03-08 00:28:03] Redis LoadBalancer IP: 20.249.204.187
+[2025-03-08 00:28:05] 모든 리소스가 성공적으로 생성되었습니다.
+[2025-03-08 00:28:05] === 생성 리소스 확인 ===
+[2025-03-08 00:28:06] === Redis 연결 정보 ===
+[2025-03-08 00:28:06] Host: 20.249.204.187
+[2025-03-08 00:28:06] Port: 6379
+[2025-03-08 00:28:06] Password: P@ssw0rd$
+[2025-03-08 00:28:06] === SQL Server 연결 정보 ===
+[2025-03-08 00:28:06] Server: unicorn-cache-aside-sql.database.windows.net
+[2025-03-08 00:28:06] Port: 1433
+[2025-03-08 00:28:06] Database: unicorn-cache-aside-db
+[2025-03-08 00:28:06] Username: sqladmin
+[2025-03-08 00:28:09] === Web App 연결 정보 ===
+[2025-03-08 00:28:09] Host: unicorn-cache-aside-app.azurewebsites.net
+[2025-03-08 00:28:09] Swagger: https://unicorn-cache-aside-app.azurewebsites.net/swagger-ui.html
+[2025-03-08 00:28:09] Kudu: https://unicorn-cache-aside-app.scm.azurewebsites.net:443
+[2025-03-08 00:28:09] === 기본값 설정 ===
+[2025-03-08 00:28:09] az configure --defaults group=ictcoe-edu
+[2025-03-08 00:28:09] az configure --defaults web=unicorn-cache-aside-app
+[2025-03-08 00:28:09] === 배포 가이드 ===
+[2025-03-08 00:28:09] az webapp deploy --type jar --src-path={jar path}
+[2025-03-08 00:28:09] az webapp log tail
