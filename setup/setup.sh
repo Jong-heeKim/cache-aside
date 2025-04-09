@@ -1,6 +1,6 @@
 #!/bin/bash
 
-RESOURCE_GROUP="ictcoe-edu" #az group list -o table
+POSTFIX="digitalgarage-01"
 
 # ===========================================
 # Cache-aside Pattern 실습환경 구성 스크립트 (AKS with Redis Container)
@@ -352,13 +352,14 @@ NAME="${USERID}-cache-aside"
 
 LOCATION="koreacentral"
 
-VNET_NAME="ictcoe-edu-vnet"  # az network vnet list -o table
-SUBNET_SQL="${VNET_NAME}-psql-snet" # az network vnet subnet list --vnet-name {vnet} -o table
-SUBNET_APP="${VNET_NAME}-pri-snet"
+RESOURCE_GROUP="rg-${POSTFIX}" #az group list -o table
+VNET_NAME="vnet-${POSTFIX}"  # az network vnet list -o table
+SUBNET_SQL="sbn-${POSTFIX}" # az network vnet subnet list --vnet-name {vnet} -o table
+SUBNET_APP="sbn-${POSTFIX}"
+AKS_NAME="aks-${POSTFIX}"
 
 DNS_ZONE_SQL="privatelink.database.windows.net"
 
-AKS_NAME="${USERID}-aks"
 
 LOG_FILE="deployment_${NAME}.log"
 
