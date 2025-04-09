@@ -1,6 +1,6 @@
 #!/bin/bash
 
-RESOURCE_GROUP="ictcoe-edu" #az group list -o table
+POSTFIX="digitalgarage-01"
 
 # ===========================================
 # Cache-aside Pattern 실습환경 정리 스크립트
@@ -166,8 +166,10 @@ if [[ ! $1 =~ ^[a-z0-9]+$ ]]; then
 fi
 
 # 환경 변수 설정
+RESOURCE_GROUP="rg-${POSTFIX}" #az group list -o table
+AKS_NAME="aks-${POSTFIX}"
+
 NAME="${1}-cache-aside"
-AKS_NAME="${1}-aks"
 REDIS_NAMESPACE="${1}-redis"
 
 # 스크립트 시작
