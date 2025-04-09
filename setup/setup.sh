@@ -288,12 +288,12 @@ setup_webapp() {
     check_error "Web App 생성 실패"
 
     # Web App VNET 통합 설정
-    az webapp vnet-integration add \
-      --name $NAME-app \
-      --resource-group $RESOURCE_GROUP \
-      --vnet $VNET_NAME \
-      --subnet $SUBNET_APP
-    check_error "Web App VNET 통합 설정 실패"
+    #az webapp vnet-integration add \
+    #  --name $NAME-app \
+    #  --resource-group $RESOURCE_GROUP \
+    #  --vnet $VNET_NAME \
+    #  --subnet $SUBNET_APP
+    #check_error "Web App VNET 통합 설정 실패"
 }
 
 # Web App 환경 설정
