@@ -1,6 +1,6 @@
 #!/bin/bash
 
-POSTFIX="digitalgarage-01"
+POSTFIX="01"
 
 # ===========================================
 # Cache-aside Pattern 실습환경 정리 스크립트
@@ -43,30 +43,30 @@ confirm() {
 # AKS의 Redis 리소스 삭제
 cleanup_redis_k8s() {
     log "AKS의 Redis 리소스 삭제 중..."
-
+    
     # AKS 자격 증명 가져오기
     az aks get-credentials --resource-group $RESOURCE_GROUP --name $AKS_NAME --overwrite-existing
-
+    
     # Redis 관련 리소스 삭제
     kubectl delete service $NAME-redis -n $REDIS_NAMESPACE 2>/dev/null || true
     kubectl delete deployment $NAME-redis -n $REDIS_NAMESPACE 2>/dev/null || true
     kubectl delete configmap redis-config -n $REDIS_NAMESPACE 2>/dev/null || true
     kubectl delete secret redis-secret -n $REDIS_NAMESPACE 2>/dev/null || true
     kubectl delete namespace $REDIS_NAMESPACE 2>/dev/null || true
-
+    
     log "Redis 리소스 삭제 완료"
 }
 
 # SQL Database 리소스 삭제
 cleanup_sql() {
     log "SQL Database 리소스 삭제 중..."
-
+    
     # Private Endpoint 삭제
     az network private-endpoint delete \
         --name $NAME-sql-pe \
         --resource-group $RESOURCE_GROUP \
         2>/dev/null || true
-
+    
     # Database 삭제
     az sql db delete \
         --name $NAME-db \
@@ -74,80 +74,81 @@ cleanup_sql() {
         --server $NAME-sql \
         --yes \
         2>/dev/null || true
-
+    
     # SQL Server 삭제
     az sql server delete \
         --name $NAME-sql \
         --resource-group $RESOURCE_GROUP \
         --yes \
         2>/dev/null || true
-
+    
     log "SQL Database 리소스 삭제 완료"
 }
 
 # App Service 리소스 삭제
 cleanup_webapp() {
     log "App Service 리소스 삭제 중..."
-
+    
     # Web App VNET Integration 제거
     az webapp vnet-integration remove \
         --name $NAME-app \
         --resource-group $RESOURCE_GROUP \
         2>/dev/null || true
-
+    
     # Web App 삭제
     az webapp delete \
         --name $NAME-app \
         --resource-group $RESOURCE_GROUP \
         2>/dev/null || true
-
+    
     # App Service Plan 삭제
     az appservice plan delete \
         --name $NAME-plan \
         --resource-group $RESOURCE_GROUP \
         --yes \
         2>/dev/null || true
-
+    
     log "App Service 리소스 삭제 완료"
 }
 
 # Private DNS 레코드 및 링크 삭제
 cleanup_private_dns() {
     log "Private DNS 설정 삭제 중..."
-
+    
     # SQL Server DNS 레코드 삭제
     az network private-dns record-set a delete \
         --name "$NAME-sql" \
-        --zone-name privatelink.database.windows.net \
+        --zone-name $DNS_ZONE_SQL \
         --resource-group $RESOURCE_GROUP \
         --yes \
         2>/dev/null || true
-
-    az network private-dns link vnet delete \
-        --name "$NAME-sql-link" \
-        --zone-name privatelink.database.windows.net \
-        --resource-group $RESOURCE_GROUP \
-        --yes \
-        2>/dev/null || true
-
+    
+    # VNET 링크 삭제
+     az network private-dns link vnet delete \
+         --name "$NAME-sql-link" \
+         --zone-name $DNS_ZONE_SQL \
+         --resource-group $RESOURCE_GROUP \
+         --yes \
+         2>/dev/null || true
+    
     log "Private DNS 설정 삭제 완료"
 }
 
 # 메인 실행 함수
 main() {
     log "리소스 정리를 시작합니다..."
-
+    
     # 사전 체크
     confirm
-
+    
     # 리소스 삭제
     cleanup_redis_k8s
     cleanup_sql
     cleanup_webapp
     cleanup_private_dns
-
+    
     log "모든 리소스가 정리 되었습니다."
-
+    
     # 남은 리소스 확인
     log "=== 남은 리소스 확인 ==="
     az resource list --resource-group $RESOURCE_GROUP --output table | grep $NAME || echo "남은 리소스 없음"
@@ -166,11 +167,13 @@ if [[ ! $1 =~ ^[a-z0-9]+$ ]]; then
 fi
 
 # 환경 변수 설정
-RESOURCE_GROUP="rg-${POSTFIX}" #az group list -o table
-AKS_NAME="aks-${POSTFIX}"
+USERID="${1}"
+NAME="${USERID}-cache-aside"
 
-NAME="${1}-cache-aside"
-REDIS_NAMESPACE="${1}-redis"
+RESOURCE_GROUP="rg-digitalgarage-${POSTFIX}"
+AKS_NAME="aks-digitalgarage-${POSTFIX}"
+REDIS_NAMESPACE="${USERID}-redis"
+DNS_ZONE_SQL="privatelink.database.windows.net"
 
 # 스크립트 시작
 main

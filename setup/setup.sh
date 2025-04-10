@@ -1,6 +1,6 @@
 #!/bin/bash
 
-POSTFIX="digitalgarage-01"
+POSTFIX="01"
 
 # ===========================================
 # Cache-aside Pattern 실습환경 구성 스크립트 (AKS with Redis Container)
@@ -288,12 +288,12 @@ setup_webapp() {
     check_error "Web App 생성 실패"
 
     # Web App VNET 통합 설정
-    #az webapp vnet-integration add \
-    #  --name $NAME-app \
-    #  --resource-group $RESOURCE_GROUP \
-    #  --vnet $VNET_NAME \
-    #  --subnet $SUBNET_APP
-    #check_error "Web App VNET 통합 설정 실패"
+    az webapp vnet-integration add \
+      --name $NAME-app \
+      --resource-group $RESOURCE_GROUP \
+      --vnet $VNET_NAME \
+      --subnet $SUBNET_APP
+    check_error "Web App VNET 통합 설정 실패"
 }
 
 # Web App 환경 설정
@@ -352,11 +352,11 @@ NAME="${USERID}-cache-aside"
 
 LOCATION="koreacentral"
 
-RESOURCE_GROUP="rg-${POSTFIX}" #az group list -o table
-VNET_NAME="vnet-${POSTFIX}"  # az network vnet list -o table
-SUBNET_SQL="sbn-${POSTFIX}" # az network vnet subnet list --vnet-name {vnet} -o table
-SUBNET_APP="sbn-${POSTFIX}"
-AKS_NAME="aks-${POSTFIX}"
+RESOURCE_GROUP="rg-digitalgarage-${POSTFIX}" #az group list -o table
+VNET_NAME="vnet-handson-${POSTFIX}"  # az network vnet list -o table
+SUBNET_SQL="${VNET_NAME}-psql-snet" # az network vnet subnet list --vnet-name {vnet} -o table
+SUBNET_APP="${VNET_NAME}-pe-snet"
+AKS_NAME="aks-digitalgarage-${POSTFIX}"
 
 DNS_ZONE_SQL="privatelink.database.windows.net"
 
